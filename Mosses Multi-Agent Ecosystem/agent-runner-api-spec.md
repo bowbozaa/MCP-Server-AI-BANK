@@ -63,7 +63,7 @@
 3. เรียก Anthropic API: `POST https://api.anthropic.com/v1/messages`  
    - Header: `x-api-key: ANTHROPIC_API_KEY`, `anthropic-version: 2023-06-01`  
    - Body: `model`, `max_tokens`, `system` (จากข้อ 2), `messages: [{ role: "user", content: userMessage }]`
-4. ดึง `content[0].text` จาก response ส่งกลับใน `content`
+4. รวม `text` ของทุก block ใน `content` ที่ `type` เป็น `"text"` (block แรกอาจเป็น `thinking`) ส่งกลับใน `content` ถ้า `stop_reason` เป็น `refusal` หรือไม่มีข้อความ ให้ส่ง error
 
 ### Secrets (wrangler)
 
